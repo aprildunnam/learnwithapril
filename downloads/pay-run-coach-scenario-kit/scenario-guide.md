@@ -12,10 +12,9 @@ Expense Coach checks claims against a policy, calculates mileage, and drafts exc
 
 ### Set up
 
-1. Connect the Copilot Studio MCP server to Cowork. Follow the [Copilot Studio MCP setup guide](/updates/copilot-studio-mcp/) if you need the connection steps.
-2. Sign in with an account that can create agents in your chosen Copilot Studio environment and save files to OneDrive.
-3. In the prompt's **WHERE** section, replace **espc-ad** with your environment name if needed.
-4. Paste the complete prompt below into Cowork. Review any permission or connection requests it presents.
+1. Sign in with an account that can create agents in your chosen Copilot Studio environment and save files to OneDrive.
+2. In the prompt's **WHERE** section, replace **espc-ad** with your environment name if needed.
+3. Paste the complete prompt below into Cowork. Review any permission or connection requests it presents.
 
 ### Copy the build prompt
 
