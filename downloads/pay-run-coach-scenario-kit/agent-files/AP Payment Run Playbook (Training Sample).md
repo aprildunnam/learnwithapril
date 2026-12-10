@@ -1,6 +1,6 @@
 # AP Payment Run Playbook (Training Sample)
 
-> Training sample with fictional suppliers, invoices and people. Not real company data or policy. All amounts in US dollars (USD).
+> All amounts in US dollars (USD).
 
 **Owner:** Accounts Payable (AP) · **Approver:** Dana Whitfield, AP Manager
 

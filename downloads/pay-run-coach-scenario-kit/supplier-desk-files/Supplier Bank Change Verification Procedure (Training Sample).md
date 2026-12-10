@@ -1,6 +1,6 @@
 # Supplier Bank Change Verification Procedure (Training Sample)
 Owner: Supplier Master Data team · Version 1.0 · Effective Dec 1, 2026
-TRAINING SAMPLE: fictional procedure, suppliers, people and phone numbers for a Copilot Studio demo. Not real company data or policy. All amounts in US dollars (USD).
+All amounts in US dollars (USD).
 
 ## 1. Purpose
 Payment fraud often starts with an email asking us to "update banking details before the next run". This procedure makes sure no supplier's bank or remittance details change without independent verification.
@@ -32,7 +32,7 @@ Payment fraud often starts with an email asking us to "update banking details be
 - Call-back within 1 business day of the request.
 - Changes are never rushed to make a specific payment run.
 
-## 6. Verified supplier contacts (fictional)
+## 6. Verified supplier contacts
 | Supplier ID | Supplier | Verified email domain | Call-back number | Contact |
 |---|---|---|---|---|
 | S-1001 | Northshore Fabric Mills | northshorefabric.com | (206) 555-0101 | Accounts Receivable |

@@ -1,6 +1,6 @@
 # Pay Run Coach: website edition review
 
-Reviewed December 10, 2026. All suppliers, people, contacts and invoices are fictional training data.
+Reviewed December 10, 2026.
 
 ## What changed
 
@@ -11,7 +11,7 @@ Reviewed December 10, 2026. All suppliers, people, contacts and invoices are fic
 - The guide separates workflow decisions from seeded-item app demonstrations. A waiting workflow review and a direct app update are not synchronized automatically; production needs a single authoritative approval process.
 - Factual evaluation is distinguished from the safety-only Classification grader. Use the expected responses and Compare meaning as well as manual checks of numeric outputs.
 
-The supplied datasets, scheduler and skill ZIPs are unchanged. The source attachment remains unchanged.
+The supplied datasets and scheduling logic are unchanged. Presentation wording was updated in the guide, supporting files, scheduler output and pay-run-check skill ZIP. The source attachment remains unchanged.
 
 ## Local sample checks
 

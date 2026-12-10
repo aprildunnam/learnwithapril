@@ -8,7 +8,7 @@ metadata:
 
 # Pay run check
 
-TRAINING SAMPLE. Fictional suppliers and invoices for a Copilot Studio demo. Not real company data.
+Pay Run Coach scenario skill.
 
 Use this skill to schedule a whole report of open invoices onto the Monday and Wednesday manual payment runs, the same way every time. For a question about one invoice, answer from the playbook instead.
 

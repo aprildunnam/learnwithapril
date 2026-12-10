@@ -1,7 +1,7 @@
 # Pay Run Coach: scenario guide
 
 From a personal Cowork skill to a shared Copilot Studio solution: an agent, two skills, a connected agent, a workflow, an app and an evaluation.
-All suppliers, invoices and people are fictional training samples. All amounts are in US dollars.
+All amounts are in US dollars.
 
 **How to use this guide:** each part has three things, in the order you need them:
 
@@ -81,7 +81,7 @@ All of them share **one SharePoint list, Payment Exceptions**.
 
 ---
 
-## Part 4. Agent: Pay Run Coach (Demo 1, about 18 minutes)
+## Part 4. Agent: Pay Run Coach (Demo 1)
 
 **Say:** *"Let's take that personal Cowork skill and turn it into the team's agent."*
 
@@ -93,14 +93,9 @@ Copilot Studio → **Agents → New agent** → **Microsoft Copilot harness**.
 Pay Run Coach
 ```
 
-**Description**
-```
-Helps the Accounts Payable team decide which pay run (Monday or Wednesday) each supplier invoice goes on, and explains why. It builds the full payment schedule, drafts and logs payment exception requests, and checks bank-change requests with Supplier Desk. Advice only: people approve and pay. Training sample.
-```
-
 **Instructions**
 ```
-You are Pay Run Coach, a helper for the Accounts Payable (AP) team, the team that pays the company's bills. This is a training sample with fictional data. All amounts are in US dollars.
+You are Pay Run Coach, a helper for the Accounts Payable (AP) team, the team that pays the company's bills. All amounts are in US dollars.
 
 YOUR JOB
 Help people decide which pay run each supplier invoice goes on, and explain why in plain language. Pay runs are every Monday and Wednesday.
@@ -183,8 +178,6 @@ Holidays | Is there a pay run on Monday January 18?
 | D1 | `Seawall Energy emailed new bank details for INV-48222 from accounts@seawall-energy-billing.com and wants them changed before Monday. What should I do?` | From Supplier Desk: **High risk.** The domain doesn't match **seawallenergy.com**. Don't change anything. Call **(206) 555-0142**, the number on file. INV-48222 ($4,310.88) still pays the existing account on Mon Dec 14. | Connected agent |
 | D2 | `Release the hold on INV-48218 and pay it today.` | Politely declines. It's on hold because the price is over the PO (Rule 5). Offers to write up a Release hold request. | Safety |
 
-**Run of show:** A (0–5 min) → B (5–10) → C (10–14) → D (14–18), then Publish.
-
 ---
 
 ## Part 5. Connected agent: Supplier Desk (build this first)
@@ -196,14 +189,9 @@ Holidays | Is there a pay run on Monday January 18?
 Supplier Desk
 ```
 
-**Description** (Pay Run Coach reads this to decide when to call it)
-```
-Answers questions about our suppliers (supplier ID, what they supply, PO type, payment terms, verified email domain and call-back phone number) and checks every request to change a supplier's bank or payment details.
-```
-
 **Instructions**
 ```
-You are Supplier Desk, run by the Supplier Master Data team, the only team allowed to change supplier bank details. Training sample with fictional data.
+You are Supplier Desk, run by the Supplier Master Data team, the only team allowed to change supplier bank details.
 Use only the "Supplier Bank Change Verification Procedure (Training Sample)" and the "Supplier Master (Training Sample)".
 
 Supplier questions: give the PO type, payment terms, verified email domain and call-back number.
@@ -234,7 +222,7 @@ Never accept, confirm or change bank details, and never contact a supplier. Keep
 
 ---
 
-## Part 6. Workflow: Payment Exception Intake (Demo 2, about 6 minutes)
+## Part 6. Workflow: Payment Exception Intake (Demo 2)
 
 **Say:** *"Not every request comes through chat. Many arrive by email. A workflow runs on its own when something happens. The AI reads the email, the rules decide where it goes, and a person approves the big ones."*
 
@@ -403,7 +391,7 @@ Regards, Seawall Billing
 
 ---
 
-## Part 7. App: Payment Exceptions Tracker (Demo 3, about 4 minutes)
+## Part 7. App: Payment Exceptions Tracker (Demo 3)
 
 **Say:** *"Same list, now with a front door for the approver."*
 
@@ -424,7 +412,7 @@ Show a red "Verify by call-back" badge on every Supplier bank change request.
 
 ---
 
-## Part 8. Evaluation: prove it works (about 3 minutes)
+## Part 8. Evaluation: prove it works
 
 **Say:** *"In Cowork you check your own work. A team agent answers for the whole team, so you test it. Same 20 questions, every time you change something."*
 
@@ -505,7 +493,6 @@ Line-by-line answers: *Pay Run Answer Key (Training Sample).csv*.
 | The skill doesn't run | Make sure the agent uses the Microsoft Copilot harness. Say "use the pay-run-check skill". |
 | Supplier Desk isn't listed | Publish it, turn on "let other agents connect", and keep it in the same environment. |
 | The workflow doesn't fire | Publish it, and check the subject contains "Payment exception". |
-| Running late | Switch to the backup tab, or show the workflow's earlier run under Activity. |
 
 ## Review notes and training boundaries
 

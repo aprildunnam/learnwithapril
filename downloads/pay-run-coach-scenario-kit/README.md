@@ -2,7 +2,7 @@
 
 **Turn a personal Cowork skill into a shared Copilot Studio solution.**
 
-This kit gives you everything you need to recreate an end-to-end Copilot Studio scenario: sample data, ready-to-upload skills, copy-paste instructions, test prompts with expected answers, and an evaluation set. All suppliers, invoices and people are fictional. All amounts are in US dollars.
+This kit gives you everything you need to recreate an end-to-end Copilot Studio scenario: sample data, ready-to-upload skills, copy-paste instructions, test prompts with expected answers, and an evaluation set. All amounts are in US dollars.
 
 ## The scenario in one paragraph
 An Accounts Payable (AP) team pays supplier invoices on two pay runs a week, Monday and Wednesday. For every invoice, someone decides which pay run it goes on, using a few simple rules: on hold, tax payment, overdue, purchase order or not, and whether $25,000 or more needs the AP Manager's approval. One person's Cowork skill handles this well for her. Now the whole team needs the same answers, the same safety checks, and a way to handle special requests that arrive by email. That's the move from Cowork to Copilot Studio.
@@ -23,7 +23,6 @@ An Accounts Payable (AP) team pays supplier invoices on two pay runs a week, Mon
 - Copilot Studio with the Microsoft Copilot harness, Workflows and Apps available in your environment
 - A SharePoint site you own (for the Payment Exceptions list)
 - An Outlook mailbox (for the workflow trigger and the human review)
-- About 90 minutes to build everything, or 30 minutes for the agent alone
 
 ## How to use this kit
 1. Open **scenario-guide.md**. It runs in order: the problem, how we'll solve it, setup, then each piece with a talk track, the exact settings and copy-paste text, and test prompts with expected answers.
@@ -53,6 +52,5 @@ pay-run-coach-scenario-kit/
 - **Dates:** the sample data is a snapshot from Thursday, December 10, 2026. The agent and the skill treat that report date as "today", so the expected answers always hold. To use live data, change the report date in the playbook and delete `skills/pay-run-check/references/as-of.txt`.
 - **Copilot Credits:** testing, running skills, workflows and evaluations can consume Copilot Credits.
 - **Product changes:** Copilot Studio changes quickly. If a label on screen differs from the guide, look for the closest match. The intent of each step is described alongside it.
-- **Sample data only:** all companies, people, phone numbers and invoices are fictional.
 
 Created by April Dunnam · learnwithapril.com

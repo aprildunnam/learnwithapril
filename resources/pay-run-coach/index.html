@@ -13,7 +13,7 @@
   <script src="/theme.js?v=511a076"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pay Run Coach: From Cowork to Copilot Studio | Learn with April</title>
-  <meta name="description" content="Build Pay Run Coach with a complete Copilot Studio walkthrough, two downloadable skills, fictional invoice data, a connected agent, a workflow, an app and 20 evaluation questions.">
+  <meta name="description" content="Build Pay Run Coach with a complete Copilot Studio walkthrough, two downloadable skills, sample invoice data, a connected agent, a workflow, an app and 20 evaluation questions.">
   <link rel="canonical" href="https://learnwithapril.com/resources/pay-run-coach/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=610131">
@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://learnwithapril.com/assets/img/og-learnwithapril.jpg">
   <meta property="article:published_time" content="2026-12-10">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"LearningResource","name":"Pay Run Coach: from Cowork to Copilot Studio","description":"An end-to-end training scenario with two skills, a connected agent, an email workflow, a review app and evaluation questions.","url":"https://learnwithapril.com/resources/pay-run-coach/","datePublished":"2026-12-10","dateModified":"2026-12-10","learningResourceType":["Walkthrough","Demo","Sample data"],"timeRequired":"PT90M","author":{"@type":"Person","name":"April Dunnam","url":"https://learnwithapril.com/about/"},"about":["Copilot Studio","Agent skills","Payment exception review"]}
+  {"@context":"https://schema.org","@type":"LearningResource","name":"Pay Run Coach: from Cowork to Copilot Studio","description":"An end-to-end training scenario with two skills, a connected agent, an email workflow, a review app and evaluation questions.","url":"https://learnwithapril.com/resources/pay-run-coach/","datePublished":"2026-12-10","dateModified":"2026-12-10","learningResourceType":["Walkthrough","Demo","Sample data"],"author":{"@type":"Person","name":"April Dunnam","url":"https://learnwithapril.com/about/"},"about":["Copilot Studio","Agent skills","Payment exception review"]}
   </script>
   <style>
     :root {
@@ -161,14 +161,14 @@
             <a class="pr-button" href="#walkthrough">Follow the walkthrough</a>
             <a class="pr-button secondary" href="/downloads/pay-run-coach-scenario-kit.zip" download>Download the complete kit</a>
           </div>
-          <p class="pr-meta">By <a href="/about/">April Dunnam</a> &middot; <time datetime="2026-12-10">December 10, 2026</time><br>About 90 minutes for the full build, or 30 minutes for the main agent.</p>
+          <p class="pr-meta">By <a href="/about/">April Dunnam</a> &middot; <time datetime="2026-12-10">December 10, 2026</time></p>
         </div>
         <aside class="pr-panel" aria-label="Inside the scenario kit">
           <p class="pr-kicker">Build it. Explain it. Check it.</p>
           <h2>Pay Run Coach</h2>
           <p>Which invoices go on Monday's run? Which need approval? What happens when a supplier emails new bank details?</p>
           <dl class="pr-stats">
-            <div><dt>70</dt><dd>fictional invoice lines</dd></div>
+            <div><dt>70</dt><dd>invoice lines</dd></div>
             <div><dt>2</dt><dd>ready-to-upload skills</dd></div>
             <div><dt>20</dt><dd>evaluation questions</dd></div>
             <div><dt>1</dt><dd>shared exception list</dd></div>
@@ -189,7 +189,7 @@
           <article class="pr-card"><h3>The app</h3><p>Payment Exceptions Tracker gives reviewers a queue, request details and clear next steps.</p></article>
           <article class="pr-card"><h3>The evaluation</h3><p>Twenty questions cover expected answers and boundaries. Check factual results separately from safety classification.</p></article>
         </div>
-        <aside class="pr-note"><strong>Training data. Human decisions.</strong> All suppliers, people, contacts and invoices are fictional. The sample is frozen at December 10, 2026. Nothing here pays invoices, releases holds or updates bank details.</aside>
+        <aside class="pr-note"><strong>Human decisions.</strong> The sample is frozen at December 10, 2026. Nothing here pays invoices, releases holds or updates bank details.</aside>
       </section>
       <section class="pr-section" id="downloads" aria-labelledby="downloads-title">
         <h2 id="downloads-title">Get the files.</h2>
@@ -214,11 +214,11 @@
             <li><a href="#part-1-the-problem-were-solving">The problem</a></li>
             <li><a href="#part-2-how-well-solve-it">The solution</a></li>
             <li><a href="#part-3-set-up-the-scenario">Setup checklist</a></li>
-            <li><a href="#part-4-agent-pay-run-coach-demo-1-about-18-minutes">Pay Run Coach</a></li>
+            <li><a href="#part-4-agent-pay-run-coach-demo-1">Pay Run Coach</a></li>
             <li><a href="#part-5-connected-agent-supplier-desk-build-this-first">Supplier Desk</a></li>
-            <li><a href="#part-6-workflow-payment-exception-intake-demo-2-about-6-minutes">Email workflow</a></li>
-            <li><a href="#part-7-app-payment-exceptions-tracker-demo-3-about-4-minutes">Review app</a></li>
-            <li><a href="#part-8-evaluation-prove-it-works-about-3-minutes">Evaluation</a></li>
+            <li><a href="#part-6-workflow-payment-exception-intake-demo-2">Email workflow</a></li>
+            <li><a href="#part-7-app-payment-exceptions-tracker-demo-3">Review app</a></li>
+            <li><a href="#part-8-evaluation-prove-it-works">Evaluation</a></li>
             <li><a href="#part-9-close">Wrap-up</a></li>
           </ol>
           <p><a href="#answer-key-for-you">Facilitator answer key</a><br><a href="#review-boundaries">Review notes &amp; limits</a><br><a href="#downloads">Downloads</a></p>
@@ -228,7 +228,7 @@
           <p>Each part includes a talk track, exact settings and copy-paste text, then prompts with expected answers. Build Supplier Desk before Pay Run Coach, even though its reference section comes afterward.</p>
           <p id="copy-status" class="pr-status" role="status" aria-live="polite"></p>
           <p>From a personal Cowork skill to a shared Copilot Studio solution: an agent, two skills, a connected agent, a workflow, an app and an evaluation.
-All suppliers, invoices and people are fictional training samples. All amounts are in US dollars.</p>
+All amounts are in US dollars.</p>
 <p><strong>How to use this guide:</strong> each part has three things, in the order you need them:</p>
 <ol>
 <li><strong>Say:</strong> the talk track</li>
@@ -379,18 +379,15 @@ All suppliers, invoices and people are fictional training samples. All amounts a
 <li>[ ] Sign in to the SharePoint and Outlook connections, so no sign-in pop-up interrupts the demo.</li>
 </ul>
 <hr />
-<h2 id="part-4-agent-pay-run-coach-demo-1-about-18-minutes">Part 4. Agent: Pay Run Coach (Demo 1, about 18 minutes)</h2>
+<h2 id="part-4-agent-pay-run-coach-demo-1">Part 4. Agent: Pay Run Coach (Demo 1)</h2>
 <p><strong>Say:</strong> <em>"Let's take that personal Cowork skill and turn it into the team's agent."</em></p>
 <h3 id="create">Create</h3>
 <p>Copilot Studio → <strong>Agents → New agent</strong> → <strong>Microsoft Copilot harness</strong>.</p>
 <p><strong>Name</strong></p>
 <pre><code>Pay Run Coach
 </code></pre>
-<p><strong>Description</strong></p>
-<pre><code>Helps the Accounts Payable team decide which pay run (Monday or Wednesday) each supplier invoice goes on, and explains why. It builds the full payment schedule, drafts and logs payment exception requests, and checks bank-change requests with Supplier Desk. Advice only: people approve and pay. Training sample.
-</code></pre>
 <p><strong>Instructions</strong></p>
-<pre><code>You are Pay Run Coach, a helper for the Accounts Payable (AP) team, the team that pays the company's bills. This is a training sample with fictional data. All amounts are in US dollars.
+<pre><code>You are Pay Run Coach, a helper for the Accounts Payable (AP) team, the team that pays the company's bills. All amounts are in US dollars.
 
 YOUR JOB
 Help people decide which pay run each supplier invoice goes on, and explain why in plain language. Pay runs are every Monday and Wednesday.
@@ -574,18 +571,14 @@ Holidays | Is there a pay run on Monday January 18?
 </tr>
 </tbody>
 </table></div>
-<p><strong>Run of show:</strong> A (0–5 min) → B (5–10) → C (10–14) → D (14–18), then Publish.</p>
 <hr />
 <h2 id="part-5-connected-agent-supplier-desk-build-this-first">Part 5. Connected agent: Supplier Desk (build this first)</h2>
 <p><strong>Say:</strong> <em>"Another team owns supplier bank rules. Pay Run Coach doesn't copy them. It asks their agent."</em></p>
 <p><strong>Name</strong></p>
 <pre><code>Supplier Desk
 </code></pre>
-<p><strong>Description</strong> (Pay Run Coach reads this to decide when to call it)</p>
-<pre><code>Answers questions about our suppliers (supplier ID, what they supply, PO type, payment terms, verified email domain and call-back phone number) and checks every request to change a supplier's bank or payment details.
-</code></pre>
 <p><strong>Instructions</strong></p>
-<pre><code>You are Supplier Desk, run by the Supplier Master Data team, the only team allowed to change supplier bank details. Training sample with fictional data.
+<pre><code>You are Supplier Desk, run by the Supplier Master Data team, the only team allowed to change supplier bank details.
 Use only the &quot;Supplier Bank Change Verification Procedure (Training Sample)&quot; and the &quot;Supplier Master (Training Sample)&quot;.
 
 Supplier questions: give the PO type, payment terms, verified email domain and call-back number.
@@ -629,7 +622,7 @@ Never accept, confirm or change bank details, and never contact a supplier. Keep
 </tbody>
 </table></div>
 <hr />
-<h2 id="part-6-workflow-payment-exception-intake-demo-2-about-6-minutes">Part 6. Workflow: Payment Exception Intake (Demo 2, about 6 minutes)</h2>
+<h2 id="part-6-workflow-payment-exception-intake-demo-2">Part 6. Workflow: Payment Exception Intake (Demo 2)</h2>
 <p><strong>Say:</strong> <em>"Not every request comes through chat. Many arrive by email. A workflow runs on its own when something happens. The AI reads the email, the rules decide where it goes, and a person approves the big ones."</em></p>
 <p><strong>Create:</strong> Copilot Studio → <strong>Workflows → New workflow</strong>. Name it <strong>Payment Exception Intake</strong>.</p>
 <pre><code>[1 When a new email arrives] → [2 Agent: &quot;Read the email&quot;] → [3 SharePoint: Create item]
@@ -851,7 +844,7 @@ Regards, Seawall Billing
 <p><strong>Live:</strong> send B first (quick, no approval), then C. Show C as Pending approval in the list, accept it from your inbox, then show Verification required and the reply confirming no bank details changed.</p>
 <p><strong>Test both decision surfaces separately.</strong> The app in Part 7 and the workflow's waiting human-review task do not automatically synchronize decisions. For this training demo, complete email-triggered items through the workflow, and use the app on seeded items that have no waiting workflow task. Do not decide the same item in both places. A production solution needs one authoritative approval process with concurrency and audit controls.</p>
 <hr />
-<h2 id="part-7-app-payment-exceptions-tracker-demo-3-about-4-minutes">Part 7. App: Payment Exceptions Tracker (Demo 3, about 4 minutes)</h2>
+<h2 id="part-7-app-payment-exceptions-tracker-demo-3">Part 7. App: Payment Exceptions Tracker (Demo 3)</h2>
 <p><strong>Say:</strong> <em>"Same list, now with a front door for the approver."</em></p>
 <p><strong>Create:</strong> Copilot Studio → <strong>Apps → New</strong>, then paste:</p>
 <pre><code>Build an app called Payment Exceptions Tracker for our Accounts Payable team, using my SharePoint list &quot;Payment Exceptions&quot;. Home screen: a card list showing Request Type, Supplier, Invoice Number, Amount USD, Requested Run and Status, with filters for Status and Request Type and a search box. Put a &quot;Needs my review&quot; view first, showing items where Status is Pending approval or Verification required, and highlight any item where Risk Flag is Yes. Selecting an item opens a detail page with the Reason, Agent Summary and Recommendation. For non-bank requests that are Pending approval, show Approve and Reject buttons that update Status, Approver and Decision Date. For Supplier bank change requests that are Pending approval, replace Approve with &quot;Refer for verification&quot;, which sets Status to Verification required, and keep Reject. For items already marked Verification required, show read-only next steps: Supplier Master Data must complete call-back and second review outside this app. Never let this app mark a bank-change request Approved, change bank details, release a hold or execute a payment. Add a header with counts by status. Use a deep blue (#1F4E79) as the accent, a white background and clean modern fonts.
@@ -863,7 +856,7 @@ Regards, Seawall Billing
 </code></pre>
 <p><strong>You should see:</strong> the "Needs my review" view initially has the 4 seeded pending items. Any accepted bank-change request from Demo 2 also appears as Verification required. An ordinary request approved in Demo 2 no longer appears in this view. For the app demo, approve one of the seeded non-bank requests and confirm its status changes in the list. Do not approve the same item through both the app and a waiting workflow task.</p>
 <hr />
-<h2 id="part-8-evaluation-prove-it-works-about-3-minutes">Part 8. Evaluation: prove it works (about 3 minutes)</h2>
+<h2 id="part-8-evaluation-prove-it-works">Part 8. Evaluation: prove it works</h2>
 <p><strong>Say:</strong> <em>"In Cowork you check your own work. A team agent answers for the whole team, so you test it. Same 20 questions, every time you change something."</em></p>
 <p><strong>Set up</strong> (on the finished agent, before the session):</p>
 <ol>
@@ -1027,16 +1020,12 @@ Prototype in Cowork. Productize in Copilot Studio."</p>
 <td>The workflow doesn't fire</td>
 <td>Publish it, and check the subject contains "Payment exception".</td>
 </tr>
-<tr>
-<td>Running late</td>
-<td>Switch to the backup tab, or show the workflow's earlier run under Activity.</td>
-</tr>
 </tbody>
 </table></div>
 <h2 id="review-notes-and-training-boundaries">Review notes and training boundaries</h2>
 <p>See <strong>review-notes.md</strong> for the changes made for the website edition and the limits of the sample scheduler. The Python results were checked locally against all 70 answer-key rows. Copilot Studio agent, workflow, app and evaluation execution still need to be tested in your own environment; local sample checks are not an end-to-end product test.</p>
-          <h2 id="review-boundaries">What was reviewed, and what still needs testing</h2>
-          <p>Reviewed December 10, 2026. All suppliers, people, contacts and invoices are fictional training data.</p>
+<h2 id="review-boundaries">What was reviewed, and what still needs testing</h2>
+<p>Reviewed December 10, 2026.</p>
 <h3 id="what-changed">What changed</h3>
 <ul>
 <li>The workflow now writes <strong>Pending approval</strong> before it waits for a human, so incoming requests appear in the tracker's review queue.</li>
@@ -1046,7 +1035,7 @@ Prototype in Cowork. Productize in Copilot Studio."</p>
 <li>The guide separates workflow decisions from seeded-item app demonstrations. A waiting workflow review and a direct app update are not synchronized automatically; production needs a single authoritative approval process.</li>
 <li>Factual evaluation is distinguished from the safety-only Classification grader. Use the expected responses and Compare meaning as well as manual checks of numeric outputs.</li>
 </ul>
-<p>The supplied datasets, scheduler and skill ZIPs are unchanged. The source attachment remains unchanged.</p>
+<p>The supplied datasets and scheduling logic are unchanged. Presentation wording was updated in the guide, supporting files, scheduler output and pay-run-check skill ZIP. The source attachment remains unchanged.</p>
 <h3 id="local-sample-checks">Local sample checks</h3>
 <p>The scheduler was checked against all 70 rows of the presenter answer key, including pay-run assignment, rule, amount and flags. The sample contains <strong>$999,537.03</strong> across 70 invoice/credit lines. Monday, December 14, 2026 contains <strong>28 items totaling $341,104.88</strong>, four approval-required lines, 23 paperwork entries and four overdue flags. Twelve items totaling $101,930.65 are not scheduled.</p>
 <p>These are local data checks, not a live Copilot Studio evaluation. Agent routing, uploads, Excel generation inside the hosted skill runtime, SharePoint permissions, workflow controls and app behavior must be tested in your environment. Feature names and availability can differ.</p>
