@@ -36,6 +36,6 @@ Regards, Seawall Billing
 | B | Release hold | 18900 | false | Logged | Logged |
 | C | Supplier bank change | 4310.88 | true | Human review | Verification required / Rejected |
 
-**Live:** send B first (quick, no approval), then C. Show C as Pending approval while the workflow waits. Accept C from your inbox, then show Verification required and the reply confirming no bank details changed. Acceptance refers the request for independent Supplier Master Data verification; it never validates emailed bank details.
+**Check the workflow:** send B, then C. Confirm B is **Logged** and C is **Pending approval** while the workflow waits. Accept C from your inbox and check for **Verification required** and a reply confirming that no bank details changed. Acceptance refers the request for independent Supplier Master Data verification; it never validates emailed bank details.
 
 ---

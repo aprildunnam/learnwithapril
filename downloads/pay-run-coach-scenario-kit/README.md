@@ -2,7 +2,7 @@
 
 **Turn a personal Cowork skill into a shared Copilot Studio solution.**
 
-This kit gives you everything you need to recreate an end-to-end Copilot Studio scenario: sample data, ready-to-upload skills, copy-paste instructions, test prompts with expected answers, and an evaluation set. Start with the Cowork and Copilot Studio MCP opening demo, then explore Pay Run Coach. Expense Coach uses Canadian dollars; Pay Run Coach uses US dollars.
+This kit includes sample data, ready-to-upload skills, copy-paste instructions, and an evaluation set. Start by building Expense Coach from Cowork through Copilot Studio MCP, then build Pay Run Coach in Copilot Studio. Expense Coach uses Canadian dollars; Pay Run Coach uses US dollars.
 
 ## The scenario in one paragraph
 An Accounts Payable (AP) team pays supplier invoices on two pay runs a week, Monday and Wednesday. For every invoice, someone decides which pay run it goes on, using a few simple rules: on hold, tax payment, overdue, purchase order or not, and whether $25,000 or more needs the AP Manager's approval. One person's Cowork skill handles this well for her. Now the whole team needs the same answers, the same safety checks, and a way to handle special requests that arrive by email. That's the move from Cowork to Copilot Studio.
@@ -25,9 +25,9 @@ An Accounts Payable (AP) team pays supplier invoices on two pay runs a week, Mon
 - An Outlook mailbox (for the workflow trigger and the human review)
 
 ## How to use this kit
-1. Open **scenario-guide.md**. It runs in order: the problem, how we'll solve it, setup, then each piece with a talk track, the exact settings and copy-paste text, and test prompts with expected answers.
+1. Open **scenario-guide.md** for the use case, setup steps, settings, and prompts to check your build.
 2. Upload the files in **agent-files** and **supplier-desk-files**, and the two zips in **skills**, as the guide describes.
-3. Use **presenter/Pay Run Answer Key (Training Sample).csv** to check answers. Don't upload it to the agent.
+3. Use **presenter/Pay Run Answer Key (Training Sample).csv** to compare your schedule with the expected results.
 4. Read **Use your own data** at the end of the guide when adapting the scenario.
 
 ## Folder map
@@ -36,7 +36,7 @@ pay-run-coach-scenario-kit/
 ├── README.md
 ├── scenario-guide.md                 ← start here
 ├── cowork/
-│   └── expense-coach-build-prompt.txt ← opening demo: paste into Cowork
+│   └── expense-coach-build-prompt.txt ← paste into Cowork
 ├── agent-files/                      ← upload to Pay Run Coach (and create the SharePoint list)
 ├── supplier-desk-files/              ← upload to Supplier Desk
 ├── skills/
@@ -46,7 +46,7 @@ pay-run-coach-scenario-kit/
 │   └── exception-request/
 ├── workflow/                         ← output schema, trigger condition, sample emails
 ├── evaluation/                       ← 20-question test set + Classification grader text
-└── presenter/                        ← answer key (don't upload)
+└── presenter/                        ← expected schedule
 ```
 
 ## Good to know
