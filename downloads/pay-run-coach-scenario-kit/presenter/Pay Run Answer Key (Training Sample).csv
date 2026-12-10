@@ -1,0 +1,71 @@
+﻿Invoice,Supplier,PO Type,Amount USD,Due,Pay run,Rule,Flags,Why
+INV-48211,Northshore Fabric Mills,PO,48250.00,2026-12-20,"Wed Dec 16, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Dec 20
+INV-48212,Bayside Freight Co.,PO,12880.40,2026-12-17,"Wed Dec 16, 2026",Rule 1,,PO invoice - last run on or before due date Dec 17
+CM-48213,Bayside Freight Co.,PO,-1880.40,2026-12-17,"Wed Dec 16, 2026",Rule 6,,Credit memo - apply against INV-48212
+INV-48214,Coastline Packaging Inc.,PO,6420.15,2026-12-05,"Mon Dec 14, 2026",Rule 3,Overdue,Overdue or due before the next run - next run
+TAX-48215,State Sales Tax Payment (Sample),Non-PO,31540.00,2026-12-08,"Mon Dec 14, 2026",Rule 4,AP Manager approval (Rule 7); Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+TAX-48216,Federal Payroll Tax Deposit (Sample),Non-PO,87210.55,2026-12-31,"Mon Dec 14, 2026",Rule 4,AP Manager approval (Rule 7); Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+INV-48217,Lakeside Studio Rentals,Non-PO,3200.00,2026-12-16,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48218,Harborview Event Services,PO,18900.00,2026-12-25,Not scheduled,Rule 5,,"On hold (Price variance > 5% vs PO) - pulled, follow up"
+INV-48219,Summit Store Fixtures Inc.,PO,126400.00,2026-12-31,"Wed Dec 30, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Dec 31
+INV-48220,Pacific Ambassador Travel,Non-PO,9875.60,2026-12-28,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48221,Gateway Legal LLP,Non-PO,22500.00,2026-12-15,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48222,Seawall Energy Utilities,Non-PO,4310.88,2026-12-14,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48223,Cedar Thread Trims,PO,2150.00,2026-12-18,"Wed Dec 16, 2026",Rule 1,,PO invoice - last run on or before due date Dec 18
+CM-48224,Cedar Thread Trims,PO,-350.00,2026-12-18,"Wed Dec 16, 2026",Rule 6,,Credit memo - apply against INV-48223
+INV-48225,Bridgeview Data Services,PO,15600.00,2026-12-25,"Wed Dec 23, 2026",Rule 1,,PO invoice - last run on or before due date Dec 25
+INV-48226,Granite Peak Signage,PO,7425.00,2026-12-30,Not scheduled,Rule 5,,"On hold (Missing receipt in PO) - pulled, follow up"
+TAX-48227,City Business License Office (Sample),Non-PO,1250.00,2026-12-03,"Mon Dec 14, 2026",Rule 4,Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+INV-48228,Northshore Fabric Mills,PO,36100.00,2027-01-03,"Wed Dec 30, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Jan 03
+INV-48229,Coastline Packaging Inc.,PO,5980.00,2026-12-26,"Wed Dec 23, 2026",Rule 1,,PO invoice - last run on or before due date Dec 26
+CM-48230,Summit Store Fixtures Inc.,PO,-4400.00,2026-12-31,"Wed Dec 30, 2026",Rule 6,,Credit memo - apply against INV-48219
+INV-48231,Pacific Ambassador Travel,Non-PO,2645.30,2027-01-06,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+CM-48232,Harborview Event Services,PO,-900.00,2026-12-25,Not scheduled,Rule 6,,"Credit memo - no open, un-held invoice: Unmatched credit"
+INV-48233,Bayside Freight Co.,PO,11040.00,2027-01-12,"Mon Jan 11, 2027",Rule 1,,PO invoice - last run on or before due date Jan 12
+INV-48234,Bridgeview Data Services,PO,9300.00,2027-01-15,"Wed Jan 13, 2027",Rule 1,,PO invoice - last run on or before due date Jan 15
+CM-48235,Granite Peak Signage,PO,-600.00,2026-12-30,Not scheduled,Rule 6,,"Credit memo - no open, un-held invoice: Unmatched credit"
+INV-48236,Northshore Fabric Mills,PO,18450.00,2026-12-10,"Mon Dec 14, 2026",Rule 3,Overdue,Overdue or due before the next run - next run
+INV-48237,Northshore Fabric Mills,PO,62300.00,2026-12-31,"Wed Dec 30, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Dec 31
+INV-48238,Northshore Fabric Mills,PO,9875.25,2027-01-03,Not scheduled,Rule 5,,"On hold (Quantity received short vs PO) - pulled, follow up"
+CM-48239,Northshore Fabric Mills,PO,-2300.00,2026-12-31,"Wed Dec 16, 2026",Rule 6,,Credit memo - apply against INV-48211
+INV-48240,Bayside Freight Co.,PO,7420.60,2027-01-04,"Mon Jan 4, 2027",Rule 1,,PO invoice - last run on or before due date Jan 04
+INV-48241,Bayside Freight Co.,PO,14980.00,2027-01-12,"Mon Jan 11, 2027",Rule 1,,PO invoice - last run on or before due date Jan 12
+INV-48242,Bayside Freight Co.,PO,3315.75,2026-12-14,"Mon Dec 14, 2026",Rule 1,,PO invoice - last run on or before due date Dec 14
+INV-48243,Coastline Packaging Inc.,PO,11240.00,2026-12-22,"Mon Dec 21, 2026",Rule 1,,PO invoice - last run on or before due date Dec 22
+INV-48244,Coastline Packaging Inc.,PO,27650.00,2027-01-01,"Wed Dec 30, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Jan 01
+INV-48245,Coastline Packaging Inc.,PO,4180.40,2027-01-02,Not scheduled,Rule 5,,"On hold (Invoice price differs from contract price) - pulled, follow up"
+CM-48246,Coastline Packaging Inc.,PO,-640.00,2026-12-26,"Mon Dec 14, 2026",Rule 6,,Credit memo - apply against INV-48214
+TAX-48247,State Sales Tax Payment (Sample),Non-PO,12875.00,2026-12-31,"Mon Dec 14, 2026",Rule 4,Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+TAX-48248,Federal Payroll Tax Deposit (Sample),Non-PO,41960.30,2027-01-15,"Mon Dec 14, 2026",Rule 4,AP Manager approval (Rule 7); Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+TAX-48249,City Business License Office (Sample),Non-PO,975.00,2026-12-20,"Mon Dec 14, 2026",Rule 4,Partner paperwork (Rule 8),ASAP tax/government supplier - next run
+INV-48250,Lakeside Studio Rentals,Non-PO,4800.00,2026-12-18,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48251,Lakeside Studio Rentals,Non-PO,2650.00,2026-12-24,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48252,Lakeside Studio Rentals,Non-PO,1950.00,2026-12-05,"Mon Dec 14, 2026",Rule 3,Overdue; Partner paperwork (Rule 8),Overdue or due before the next run - next run
+INV-48253,Harborview Event Services,PO,12400.00,2026-12-31,Not scheduled,Rule 5,,"On hold (Awaiting event sign-off from Brand Events) - pulled, follow up"
+INV-48254,Summit Store Fixtures Inc.,PO,58900.00,2027-01-04,"Mon Jan 4, 2027",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Jan 04
+INV-48255,Summit Store Fixtures Inc.,PO,33725.00,2027-01-11,"Mon Jan 11, 2027",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Jan 11
+INV-48256,Summit Store Fixtures Inc.,PO,21400.00,2027-01-19,Not scheduled,Rule 5,,"On hold (Goods receipt not posted in PO) - pulled, follow up"
+CM-48257,Summit Store Fixtures Inc.,PO,-1850.00,2027-01-04,"Wed Dec 30, 2026",Rule 6,,Credit memo - apply against INV-48219
+INV-48258,Pacific Ambassador Travel,Non-PO,6340.80,2027-01-01,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48259,Pacific Ambassador Travel,Non-PO,11890.00,2027-01-06,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+CM-48260,Pacific Ambassador Travel,Non-PO,-425.00,2027-01-06,"Mon Dec 14, 2026",Rule 6,Partner paperwork (Rule 8),Credit memo - apply against INV-48220
+INV-48261,Gateway Legal LLP,Non-PO,38750.00,2026-12-31,"Mon Dec 14, 2026",Rule 2,AP Manager approval (Rule 7); Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48262,Gateway Legal LLP,Non-PO,6200.00,2027-01-07,Not scheduled,Rule 5,,"On hold (Missing cost center approval from Legal) - pulled, follow up"
+INV-48263,Seawall Energy Utilities,Non-PO,2875.40,2026-12-15,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48264,Seawall Energy Utilities,Non-PO,3940.15,2026-12-25,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48265,Cedar Thread Trims,PO,1780.00,2026-12-21,"Mon Dec 21, 2026",Rule 1,,PO invoice - last run on or before due date Dec 21
+INV-48266,Cedar Thread Trims,PO,5260.00,2027-01-03,"Wed Dec 30, 2026",Rule 1,,PO invoice - last run on or before due date Jan 03
+INV-48267,Cedar Thread Trims,PO,920.00,2026-12-01,"Mon Dec 14, 2026",Rule 3,Overdue,Overdue or due before the next run - next run
+INV-48268,Bridgeview Data Services,PO,8750.00,2027-01-07,"Wed Jan 6, 2027",Rule 1,,PO invoice - last run on or before due date Jan 07
+INV-48269,Bridgeview Data Services,PO,26300.00,2026-12-31,"Wed Dec 30, 2026",Rule 1,AP Manager approval (Rule 7),PO invoice - last run on or before due date Dec 31
+CM-48270,Bridgeview Data Services,PO,-1200.00,2027-01-07,"Wed Dec 23, 2026",Rule 6,,Credit memo - apply against INV-48225
+INV-48271,Granite Peak Signage,PO,3360.00,2027-01-01,Not scheduled,Rule 5,,"On hold (Missing receipt in PO) - pulled, follow up"
+INV-48272,Northshore Fabric Mills,PO,15620.00,2026-12-28,"Mon Dec 28, 2026",Rule 1,,PO invoice - last run on or before due date Dec 28
+INV-48273,Bayside Freight Co.,PO,5890.00,2027-01-22,"Wed Jan 20, 2027",Rule 1,,PO invoice - last run on or before due date Jan 22
+INV-48274,Coastline Packaging Inc.,PO,8325.90,2026-12-16,"Wed Dec 16, 2026",Rule 1,,PO invoice - last run on or before due date Dec 16
+INV-48275,Summit Store Fixtures Inc.,PO,17450.00,,Not scheduled,Missing data,,No due date - ask the requester
+INV-48276,Pacific Ambassador Travel,Non-PO,4125.00,2026-12-18,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48277,Gateway Legal LLP,Non-PO,14300.00,2026-12-15,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run
+INV-48278,Bridgeview Data Services,PO,12640.00,2027-01-14,"Wed Jan 13, 2027",Rule 1,,PO invoice - last run on or before due date Jan 14
+INV-48279,Cedar Thread Trims,PO,2240.00,2027-01-06,Not scheduled,Rule 5,,"On hold (Duplicate invoice suspected) - pulled, follow up"
+INV-48280,Lakeside Studio Rentals,Non-PO,3100.00,2026-12-22,"Mon Dec 14, 2026",Rule 2,Partner paperwork (Rule 8),Non-PO (no purchase order) - next run

@@ -1,0 +1,57 @@
+# Pay Run Coach scenario kit
+
+**Turn a personal Cowork skill into a shared Copilot Studio solution.**
+
+This kit includes sample data, ready-to-upload skills, copy-paste instructions, and an evaluation set. Start by building Expense Coach from Cowork through Copilot Studio MCP, then build Pay Run Coach in Copilot Studio. Expense Coach uses Canadian dollars; Pay Run Coach uses US dollars.
+
+## The scenario in one paragraph
+An Accounts Payable (AP) team pays supplier invoices on two pay runs a week, Monday and Wednesday. For every invoice, someone decides which pay run it goes on, using a few simple rules: on hold, tax payment, overdue, purchase order or not, and whether $25,000 or more needs the AP Manager's approval. One person's Cowork skill handles this well for her. Now the whole team needs the same answers, the same safety checks, and a way to handle special requests that arrive by email. That's the move from Cowork to Copilot Studio.
+
+## What you'll build
+
+| Piece | Type | What it shows |
+|---|---|---|
+| **Pay Run Coach** | Agent (Microsoft Copilot harness) | Instructions, Files, Web IQ limited to one site, Work IQ removed on purpose, a SharePoint plugin that reads and writes, two skills and a connected agent |
+| **pay-run-check** | Skill with a Python script | Schedules 70 invoices the same way every time and returns an Excel file |
+| **exception-request** | Skill with a template and checklist | Drafts a payment exception request in a standard format |
+| **Supplier Desk** | Connected agent | Checks supplier bank-change requests (the "don't trust the email" rule) |
+| **Payment Exception Intake** | Workflow | Email trigger → agent node with structured output → SharePoint → human review → reply |
+| **Payment Exceptions Tracker** | App | A review-and-approve screen built from a prompt |
+| **Evaluation** | 20-question test set + Classification grader | Proves the agent answers correctly and refuses what it should |
+
+## What you need
+- Copilot Studio with the Microsoft Copilot harness, Workflows and Apps available in your environment
+- A SharePoint site you own (for the Payment Exceptions list)
+- An Outlook mailbox (for the workflow trigger and the human review)
+
+## How to use this kit
+1. Open **scenario-guide.md** for the use case, setup steps, settings, and prompts to check your build.
+2. Upload the files in **agent-files** and **supplier-desk-files**, and the two zips in **skills**, as the guide describes.
+3. Use **presenter/Pay Run Answer Key (Training Sample).csv** to compare your schedule with the expected results.
+4. Read **Use your own data** at the end of the guide when adapting the scenario.
+
+## Folder map
+```
+pay-run-coach-scenario-kit/
+├── README.md
+├── scenario-guide.md                 ← start here
+├── cowork/
+│   └── expense-coach-build-prompt.txt ← paste into Cowork
+├── agent-files/                      ← upload to Pay Run Coach (and create the SharePoint list)
+├── supplier-desk-files/              ← upload to Supplier Desk
+├── skills/
+│   ├── pay-run-check.zip             ← upload as is (SKILL.md at the zip root)
+│   ├── exception-request.zip
+│   ├── pay-run-check/                ← unzipped source, to read or change
+│   └── exception-request/
+├── workflow/                         ← output schema, trigger condition, sample emails
+├── evaluation/                       ← 20-question test set + Classification grader text
+└── presenter/                        ← expected schedule
+```
+
+## Good to know
+- **Dates:** the sample data is a snapshot from Thursday, December 10, 2026. The agent and the skill treat that report date as "today", so the expected answers always hold. To use live data, change the report date in the playbook and delete `skills/pay-run-check/references/as-of.txt`.
+- **Copilot Credits:** testing, running skills, workflows and evaluations can consume Copilot Credits.
+- **Product changes:** Copilot Studio changes quickly. If a label on screen differs from the guide, look for the closest match. The intent of each step is described alongside it.
+
+Created by April Dunnam · learnwithapril.com
