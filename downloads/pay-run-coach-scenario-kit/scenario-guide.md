@@ -110,7 +110,7 @@ The Accounts Payable team pays supplier invoices on Mondays and Wednesdays. For 
 
 A Cowork skill can help one person prepare the schedule. You'll build Pay Run Coach in Copilot Studio so the whole team can apply the same rules, get the same answers, and route exceptions through a shared process.
 
-**The rules in one breath** (you only need to know these five, asked in order):
+**The rules**
 
 1. On hold? Don't pay yet.
 2. Tax or government payment? Pay on the next pay run.
