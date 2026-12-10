@@ -53,6 +53,7 @@
             <span>Event</span>
             <select name="event" aria-controls="session-grid" data-session-event-filter>
               <option value="all">All events</option>
+              <option value="espc-2026">ESPC 2026</option>
               <option value="ppcc-2026">Power Platform Community Conference 2026</option>
               <option value="techcon365-dallas-2026">TechCon365 Dallas 2026</option>
               <option value="vibe-2-2026">Vibe 2.0</option>
@@ -69,9 +70,21 @@
             <button class="session-filter" type="button" aria-pressed="false" data-session-filter="office">Word, Excel &amp; PowerPoint</button>
           </div>
           <button class="btn btn-secondary" type="button" data-session-reset>Clear all filters</button>
-          <p class="session-results" data-session-results role="status" aria-live="polite" aria-atomic="true">Showing 5 sessions</p>
+          <p class="session-results" data-session-results role="status" aria-live="polite" aria-atomic="true">Showing 6 sessions</p>
         </form>
         <div class="session-grid" id="session-grid">
+          <article class="session-card" data-session-card data-session-event="espc-2026" data-session-topics="copilot skills mcp agents" data-session-search-text="Operative in 2 Hours ESPC ESPC26 ESPC 2026 Microsoft Copilot Harness Copilot Studio multi-agent Hiring Agent Interview Agent connected specialist skills MCP Dataverse evaluations publishing Agent Academy">
+            <div class="session-card__body">
+              <p class="session-meta">ESPC 2026 &middot; Hands-on workshop</p>
+              <h2><a href="https://aprildunnam.github.io/operative-in-2-hours/">Operative in 2 Hours</a></h2>
+              <p>Build a multi-agent system with the Microsoft Copilot Harness in Copilot Studio. Connect a Hiring Agent to an interview specialist, add skills and live Dataverse data through MCP, then explore optional document-generation and evaluation labs.</p>
+              <ul class="session-topics" aria-label="Session topics">
+                <li>Copilot Studio</li><li>Skills</li><li>MCP</li><li>Multi-agent systems</li>
+              </ul>
+              <p class="session-skill-note session-availability"><strong>Available:</strong> Workshop labs &amp; slides</p>
+              <a class="btn btn-primary" href="https://aprildunnam.github.io/operative-in-2-hours/">Open the ESPC workshop</a>
+            </div>
+          </article>
           <article class="session-card" data-session-card data-session-event="ppcc-2026" data-session-topics="copilot cowork agents office" data-session-search-text="The Copilot Compass Finding True North Across Copilot Cowork Scout and Agents PPCC PPCC2026 Power Platform Conference Power Platform Community Conference 2026 April Dunnam Bryan Wofford sharpen monitor delegate scale Chat Autopilot Code Agent Builder Copilot Studio Word Excel PowerPoint">
             <a class="session-card__media" href="/talks/ppcc2026-copilot-compass/">
               <img src="/assets/img/ppcc2026-copilot-compass.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Copilot Compass by April Dunnam and Bryan Wofford at Power Platform Community Conference 2026">

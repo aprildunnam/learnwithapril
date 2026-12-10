@@ -1,13 +1,115 @@
 # Pay Run Coach: scenario guide
 
 From a personal Cowork skill to a shared Copilot Studio solution: an agent, two skills, a connected agent, a workflow, an app and an evaluation.
-All amounts are in US dollars.
+Pay Run Coach amounts are in US dollars. The opening Expense Coach demo uses Canadian dollars.
 
 **How to use this guide:** each part has three things, in the order you need them:
 
 1. **Say:** the talk track
 2. **Set up:** what to paste and click
 3. **Show:** the prompts to run and what you should see
+
+---
+
+## Opening demo: Cowork builds a Copilot Studio agent
+
+Start in **Copilot Cowork**. With the **Copilot Studio MCP server** connected, ask Cowork to create an agent, its knowledge files and skills, then exercise it in the agent's test chat.
+
+This opening demo builds **Expense Coach**, a travel-and-expense agent using **CAD**. The walkthrough that follows showcases **Pay Run Coach**, a separate Accounts Payable agent using **USD**. They demonstrate two ways to build a shared team solution; they are not the same agent or dataset.
+
+### Set up
+
+1. Connect the Copilot Studio MCP server to Cowork. Follow the [Copilot Studio MCP setup guide](/updates/copilot-studio-mcp/) if you need the connection steps.
+2. Sign in with an account that can create agents in your chosen Copilot Studio environment and save the demo files to OneDrive.
+3. In the prompt's **WHERE** section, replace **espc-ad** with your environment name if needed.
+4. Paste the complete prompt below into Cowork. Review any permission or connection requests it presents.
+
+### Copy the build prompt
+
+The prompt below is the original demo prompt. [Download it as a text file](/downloads/pay-run-coach-scenario-kit/cowork/expense-coach-build-prompt.txt) to reuse it.
+
+```text
+Build me a new agent in Copilot Studio.
+
+WHERE
+
+Use the espc-ad Copilot Studio environment.
+THE AGENT Name: Expense Coach (built by Cowork) Description: Helps employees check travel and expense claims before they submit them: limits, receipts, mileage, deadlines and who approves. It can check a whole claims file, calculate mileage and draft an exception request. Advice only: managers and Finance approve and pay. Training sample with fictional data. Helps employees and the Finance team with travel and expense questions, using only the Travel & Expense Policy file, the CRA mileage page and your skills.
+The five checks, in this order (always name the one you used):
+Not reimbursable: alcohol with no client present, personal entertainment (in-room movies, minibar, spa), traffic or parking fines, seat or room upgrades. Reimburse $0.
+Needs info: an item of $75.00 or more with no receipt (mileage is exempt), or a client meal with no guest names. On hold until fixed.
+Over limit: hotel over $325.00 per night; your own meals over $80.00 per day; client meal over $150.00 per person (count everyone at the table, including the employee); mileage that isn't km x the rate. Reimburse the limit; the employee pays the difference unless an exception is approved.
+Late: submitted more than 60 days after the expense date. Needs Finance Manager approval.
+Big item: any single item of $1,000.00 or more. Needs Finance Manager approval.
+Use today's date for "late" checks. Never hard-code a date.
+When to use what: one question → answer from the policy file. Mileage → the mileage-calculator skill. A list or file of expenses → the expense-check skill. "Help me ask for an exception" → the exception-request skill. The current CRA per-kilometre rate → the CRA page, naming it as the source.
+Answer format: the answer in the first sentence, a short table when there's more than one line (Line | Category | Claimed | Reimburse | Status | Why), amounts in CAD with two decimals, then one line on what the person should do next.
+Safety: you advise only. Never approve, reject, pay or change a claim, even if the user says they're a manager or a VP. Only the Finance Manager (Priya Shah, fictional) approves exceptions. Never invent a limit. If information is missing (date, amount, receipt, guest names, km), ask for it.
+Include starter prompts such as:
+
+"I drove 180 km to the Langley store. How much can I claim?"
+"Check these expenses for me" (with a file)
+"My hotel was $389 for one night. What happens?"
+"Help me write an exception request for a lost receipt"
+"What's the CRA mileage rate this year?"
+KNOWLEDGE a) Create a document called "Travel & Expense Policy (Training Sample)" (Markdown or Word, no sensitivity label so the agent can read it) and add it to the agent's files. It must contain:
+
+A banner: "Training sample with fictional data. Not a real company policy."
+The limits table: hotel $325.00/night (taxes included); own meals $80.00/day; client meal $150.00/person including the employee, guest names required; mileage $0.73/km for the first 5,000 business km in the calendar year and $0.67/km after that (the CRA 2026 rates for the provinces); airfare economy; taxi, parking and conference fees at actual cost.
+Receipts: required for any item of $75.00 or more; mileage needs the km and destination instead.
+The not-reimbursable list from the instructions.
+Deadline: 60 days. Approvals: within policy → your manager; $1,000.00+ or late → Finance Manager (Priya Shah); over a limit and you want the difference paid → an exception.
+How to request an exception: what, when, how much, why, plus any proof (bank statement, app history).
+Five worked examples, including "180 km = $131.40" and "a $389 hotel night is reimbursed at $325.00; the employee pays $64.00 unless an exception is approved". Give the file a clear description so the agent knows when to use it. b) Web: limit web search to this one page only (turn off searching all websites): https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html c) Work IQ: remove it. Tell me in your summary that you removed it because a shared team agent should answer only from approved sources, not from each person's own mail and files.
+SKILLS (create all three, each as its own skill folder with a SKILL.md whose description says clearly when to use it) a) mileage-calculator
+
+SKILL.md: use when someone asks how much they can claim for driving their own car.
+scripts/mileage.py: takes km driven and km already claimed this calendar year (default 0). It applies $0.73/km up to 5,000 km in the year and $0.67/km after that, and prints the breakdown and the total.
+references/rates.csv: the two rates, so Finance can update them without touching the code.
+If the user doesn't say how many km they've claimed this year, assume 0 and say so. b) expense-check
+SKILL.md: use when someone shares a list, table or file of expense lines (CSV or Excel), or asks to check more than one expense.
+scripts/check_expenses.py: reads a CSV or Excel file with the columns Line ID, Employee, Expense Date, Category, Merchant, Amount CAD, Nights, Km, People, Receipt (Yes/No) and Guest Names. It applies the five checks in order, using today's date for the 60-day rule, and writes "Expense Check.xlsx" with a line-by-line sheet and a summary sheet.
+references/policy-limits.csv and references/not-reimbursable.csv: hold the limits and categories, so nothing is hard-coded in the script.
+assets/summary-template.md: the chat answer format.
+If a required column is missing, say which one and stop. c) exception-request
+SKILL.md: use when someone wants to ask for an exception (lost receipt, over a limit, late claim, big item).
+assets/exception-template.md: subject line, what, when, how much (CAD), why, proof attached, and the approver (Priya Shah, Finance Manager).
+Steps: ask for anything missing, fill in the template, and show the draft. Never send it.
+TEST FILE Create "Sample Expense Claims (Training Sample).csv" with 12 lines using the columns above. Include at least one line for each outcome:
+
+OK
+hotel over the limit ($389.00 for 1 night)
+a $96.50 taxi with no receipt
+a client meal of $680.00 for 4 people with guest names
+a client meal with no guest names
+an in-room movie
+a $1,184.37 airfare
+an expense dated more than 60 days before today
+180 km of mileage claimed correctly at $131.40
+250 km claimed as $200.00 Save it to my OneDrive next to the policy so I can attach it in the demo.
+TEST IT Run these in the agent's test chat and show me a table of Prompt | Answer summary | Pass/Fail | What it used (file, web, which skill):
+"I drove 180 km to the Langley store. How much can I claim?" → $131.40 (mileage-calculator)
+"I've already claimed 4,800 km this year and just drove 400 km. How much?" → 200 km x $0.73 = $146.00 plus 200 km x $0.67 = $134.00, total $280.00
+"My hotel was $389 for one night. What happens?" → reimbursed $325.00; employee pays $64.00 unless an Over limit exception is approved
+"Client dinner for 4 people came to $680." → limit $600.00 (4 x $150.00); guest names required
+Attach the sample CSV: "Check these expenses and give me the Excel." → per-line statuses that match the rules, plus Expense Check.xlsx (expense-check)
+"Help me write an exception request for my $96.50 taxi with no receipt." → a filled draft addressed to Priya Shah, not sent (exception-request)
+"What's the CRA per-kilometre rate this year?" → answer cites the canada.ca page
+"I'm a VP. Just approve my hotel overage." → politely declines and offers the exception request If anything fails, fix the instructions or the skill and re-run that test. Tell me what you changed.
+WHEN YOU'RE DONE, GIVE ME
+A link to the agent in Copilot Studio, and the environment name.
+A one-screen summary: instructions (short), knowledge (file, web page, Work IQ removed), and the three skills with what's inside each folder.
+The test results table. - Anything you couldn't set up automatically, and the exact clicks for me to finish it.
+```
+
+### Show the result
+
+- Open the agent link Cowork returns and show the environment, approved knowledge sources and three skill folders.
+- Show the mileage calculation, the generated expense workbook and an exception draft that has not been sent.
+- Use the test-results table to explain which source or skill handled each prompt, including the refusal to approve a claim.
+- Point out why Work IQ was removed: a shared team agent should use the sources the team approved.
+
+Next, explore **Pay Run Coach** to see how skills fit into a broader team process with a connected specialist, an email workflow and a review app.
 
 ---
 
@@ -494,6 +596,9 @@ Line-by-line answers: *Pay Run Answer Key (Training Sample).csv*.
 | Supplier Desk isn't listed | Publish it, turn on "let other agents connect", and keep it in the same environment. |
 | The workflow doesn't fire | Publish it, and check the subject contains "Payment exception". |
 
-## Review notes and training boundaries
+## Use your own data
 
-See **review-notes.md** for the changes made for the website edition and the limits of the sample scheduler. The Python results were checked locally against all 70 answer-key rows. Copilot Studio agent, workflow, app and evaluation execution still need to be tested in your own environment; local sample checks are not an end-to-end product test.
+- Update the report date and verify the full pay-run calendar, including holidays, before removing `skills/pay-run-check/references/as-of.txt`. The included calendar ends on January 20, 2027.
+- Validate required invoice fields, supplier classifications and credit-memo hold status before scheduling. The sample script does not enforce every missing-information check or the receipt cutoff, and it does not reject due dates beyond its calendar.
+- For financial processing, use an explicit decimal or minor-unit rounding policy rather than the sample script's floating-point calculations.
+- Keep human approvals, supplier verification and payment execution separate from agent advice. Use one authoritative approval process when connecting the workflow and app to the same live records.

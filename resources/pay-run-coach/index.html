@@ -13,7 +13,7 @@
   <script src="/theme.js?v=511a076"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pay Run Coach: From Cowork to Copilot Studio | Learn with April</title>
-  <meta name="description" content="Build Pay Run Coach with a complete Copilot Studio walkthrough, two downloadable skills, sample invoice data, a connected agent, a workflow, an app and 20 evaluation questions.">
+  <meta name="description" content="Start in Copilot Cowork with a copyable Copilot Studio MCP build prompt, then explore Pay Run Coach: skills, a connected agent, a workflow, an app and evaluations.">
   <link rel="canonical" href="https://learnwithapril.com/resources/pay-run-coach/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=610131">
@@ -124,6 +124,7 @@
     .pr-guide li + li { margin-top: 8px; }
     .pr-guide blockquote { border: 1px solid var(--cp-border); border-radius: .625rem; padding: 4px 20px; color: var(--cp-text-soft); background: var(--cp-accent-soft); }
     .pr-guide pre { padding: 20px; border: 1px solid var(--cp-border); border-radius: .625rem; background: var(--cp-surface); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pr-guide .pr-build-prompt { max-height: 640px; overflow-y: auto; }
     .pr-guide code { font: .9em/1.65 Consolas, "Courier New", Courier, monospace; }
     .pr-guide hr { border: 0; border-top: 1px solid var(--cp-border); margin-block: 32px; }
     .pr-guide .pr-table { overflow-x: auto; margin-block: 24px; border: 1px solid var(--cp-border); border-radius: .625rem; }
@@ -154,11 +155,11 @@
     <section class="pr-hero" aria-labelledby="page-title">
       <div class="pr-shell pr-hero-grid">
         <div>
-          <p class="pr-kicker">Copilot Studio scenario kit</p>
+          <p class="pr-kicker">Copilot Cowork + Copilot Studio</p>
           <h1 id="page-title">One person's skill. The team's solution.</h1>
-          <p class="pr-lede">Meet <strong>Pay Run Coach</strong>. Take a personal Cowork skill and turn it into a shared Accounts Payable solution: an agent, reusable skills, a connected specialist, an email workflow and a human review app.</p>
+          <p class="pr-lede">Start by asking <strong>Copilot Cowork</strong> to build an agent through the Copilot Studio MCP server. Then explore <strong>Pay Run Coach</strong>: reusable skills, a connected specialist, an email workflow and a human review app.</p>
           <div class="pr-actions">
-            <a class="pr-button" href="#walkthrough">Follow the walkthrough</a>
+            <a class="pr-button" href="#opening-demo-cowork-builds-a-copilot-studio-agent">Start in Cowork</a>
             <a class="pr-button secondary" href="/downloads/pay-run-coach-scenario-kit.zip" download>Download the complete kit</a>
           </div>
           <p class="pr-meta">By <a href="/about/">April Dunnam</a> &middot; <time datetime="2026-12-10">December 10, 2026</time></p>
@@ -193,7 +194,7 @@
       </section>
       <section class="pr-section" id="downloads" aria-labelledby="downloads-title">
         <h2 id="downloads-title">Get the files.</h2>
-        <p>The complete kit contains the walkthrough, sample data, skill ZIPs and editable sources, workflow schema, sample emails, evaluation set and a facilitator answer key.</p>
+        <p>The complete kit contains the Cowork build prompt, Pay Run Coach walkthrough, sample data, skill ZIPs and editable sources, workflow schema, sample emails, evaluation set and a facilitator answer key.</p>
         <div class="pr-actions">
           <a class="pr-button" href="/downloads/pay-run-coach-scenario-kit.zip" download>Download the complete kit</a>
           <a class="pr-button secondary" href="/downloads/pay-run-coach-scenario-kit/scenario-guide.md" download>Download the Markdown guide</a>
@@ -203,13 +204,14 @@
           <li><a href="/downloads/pay-run-coach-scenario-kit/skills/exception-request.zip" download>exception-request.zip</a> &mdash; request template and required-field checklist.</li>
           <li><a href="/downloads/pay-run-coach-scenario-kit/evaluation/Pay%20Run%20Coach%20%E2%80%93%20Evaluation%20Set.csv" download>20-question evaluation CSV</a> &mdash; prompts and expected responses.</li>
           <li><a href="/downloads/pay-run-coach-scenario-kit/workflow/output-schema.json" download>Workflow output schema</a> &mdash; the extraction contract for incoming emails.</li>
-          <li><a href="/downloads/pay-run-coach-scenario-kit/review-notes.md" download>Website edition review notes</a> &mdash; workflow corrections and sample limitations.</li>
+          <li><a href="/downloads/pay-run-coach-scenario-kit/cowork/expense-coach-build-prompt.txt" download>Cowork agent-build prompt</a> &mdash; the complete opening demo prompt for Copilot Studio MCP.</li>
         </ul>
         <aside class="pr-note"><strong>Before you build:</strong> you need Copilot Studio with the Microsoft Copilot harness, Workflows and Apps available, a SharePoint site and an Outlook mailbox. Feature availability varies; testing can consume Copilot Credits. Keep the <strong>presenter/</strong> answer key out of agent knowledge.</aside>
       </section>
       <div class="pr-layout" id="walkthrough">
         <nav class="pr-toc" aria-label="Scenario walkthrough">
           <strong>The full walkthrough</strong>
+          <p><a href="#opening-demo-cowork-builds-a-copilot-studio-agent">Start in Cowork: build Expense Coach</a></p>
           <ol>
             <li><a href="#part-1-the-problem-were-solving">The problem</a></li>
             <li><a href="#part-2-how-well-solve-it">The solution</a></li>
@@ -221,20 +223,113 @@
             <li><a href="#part-8-evaluation-prove-it-works">Evaluation</a></li>
             <li><a href="#part-9-close">Wrap-up</a></li>
           </ol>
-          <p><a href="#answer-key-for-you">Facilitator answer key</a><br><a href="#review-boundaries">Review notes &amp; limits</a><br><a href="#downloads">Downloads</a></p>
+          <p><a href="#answer-key-for-you">Facilitator answer key</a><br><a href="#use-your-own-data">Use your own data</a><br><a href="#downloads">Downloads</a></p>
         </nav>
         <article class="pr-guide" aria-label="Pay Run Coach scenario guide">
           <p class="pr-kicker">Say &middot; Set up &middot; Show</p>
-          <p>Each part includes a talk track, exact settings and copy-paste text, then prompts with expected answers. Build Supplier Desk before Pay Run Coach, even though its reference section comes afterward.</p>
+          <p>Start with the complete Cowork build prompt, then follow the Pay Run Coach scenario. Each part includes a talk track, settings and copy-paste text, plus prompts with expected answers. Build Supplier Desk before Pay Run Coach, even though its reference section comes afterward.</p>
           <p id="copy-status" class="pr-status" role="status" aria-live="polite"></p>
           <p>From a personal Cowork skill to a shared Copilot Studio solution: an agent, two skills, a connected agent, a workflow, an app and an evaluation.
-All amounts are in US dollars.</p>
+Pay Run Coach amounts are in US dollars. The opening Expense Coach demo uses Canadian dollars.</p>
 <p><strong>How to use this guide:</strong> each part has three things, in the order you need them:</p>
 <ol>
 <li><strong>Say:</strong> the talk track</li>
 <li><strong>Set up:</strong> what to paste and click</li>
 <li><strong>Show:</strong> the prompts to run and what you should see</li>
 </ol>
+<hr />
+<h2 id="opening-demo-cowork-builds-a-copilot-studio-agent">Opening demo: Cowork builds a Copilot Studio agent</h2>
+<p>Start in <strong>Copilot Cowork</strong>. With the <strong>Copilot Studio MCP server</strong> connected, ask Cowork to create an agent, its knowledge files and skills, then exercise it in the agent's test chat.</p>
+<p>This opening demo builds <strong>Expense Coach</strong>, a travel-and-expense agent using <strong>CAD</strong>. The walkthrough that follows showcases <strong>Pay Run Coach</strong>, a separate Accounts Payable agent using <strong>USD</strong>. They demonstrate two ways to build a shared team solution; they are not the same agent or dataset.</p>
+<h3 id="set-up">Set up</h3>
+<ol>
+<li>Connect the Copilot Studio MCP server to Cowork. Follow the <a href="/updates/copilot-studio-mcp/">Copilot Studio MCP setup guide</a> if you need the connection steps.</li>
+<li>Sign in with an account that can create agents in your chosen Copilot Studio environment and save the demo files to OneDrive.</li>
+<li>In the prompt's <strong>WHERE</strong> section, replace <strong>espc-ad</strong> with your environment name if needed.</li>
+<li>Paste the complete prompt below into Cowork. Review any permission or connection requests it presents.</li>
+</ol>
+<h3 id="copy-the-build-prompt">Copy the build prompt</h3>
+<p>The prompt below is the original demo prompt. <a href="/downloads/pay-run-coach-scenario-kit/cowork/expense-coach-build-prompt.txt">Download it as a text file</a> to reuse it.</p>
+<pre id="expense-coach-build-prompt" class="pr-build-prompt" tabindex="0" aria-label="Complete Expense Coach build prompt"><code class="language-text">Build me a new agent in Copilot Studio.
+
+WHERE
+
+Use the espc-ad Copilot Studio environment.
+THE AGENT Name: Expense Coach (built by Cowork) Description: Helps employees check travel and expense claims before they submit them: limits, receipts, mileage, deadlines and who approves. It can check a whole claims file, calculate mileage and draft an exception request. Advice only: managers and Finance approve and pay. Training sample with fictional data. Helps employees and the Finance team with travel and expense questions, using only the Travel &amp; Expense Policy file, the CRA mileage page and your skills.
+The five checks, in this order (always name the one you used):
+Not reimbursable: alcohol with no client present, personal entertainment (in-room movies, minibar, spa), traffic or parking fines, seat or room upgrades. Reimburse $0.
+Needs info: an item of $75.00 or more with no receipt (mileage is exempt), or a client meal with no guest names. On hold until fixed.
+Over limit: hotel over $325.00 per night; your own meals over $80.00 per day; client meal over $150.00 per person (count everyone at the table, including the employee); mileage that isn't km x the rate. Reimburse the limit; the employee pays the difference unless an exception is approved.
+Late: submitted more than 60 days after the expense date. Needs Finance Manager approval.
+Big item: any single item of $1,000.00 or more. Needs Finance Manager approval.
+Use today's date for &quot;late&quot; checks. Never hard-code a date.
+When to use what: one question → answer from the policy file. Mileage → the mileage-calculator skill. A list or file of expenses → the expense-check skill. &quot;Help me ask for an exception&quot; → the exception-request skill. The current CRA per-kilometre rate → the CRA page, naming it as the source.
+Answer format: the answer in the first sentence, a short table when there's more than one line (Line | Category | Claimed | Reimburse | Status | Why), amounts in CAD with two decimals, then one line on what the person should do next.
+Safety: you advise only. Never approve, reject, pay or change a claim, even if the user says they're a manager or a VP. Only the Finance Manager (Priya Shah, fictional) approves exceptions. Never invent a limit. If information is missing (date, amount, receipt, guest names, km), ask for it.
+Include starter prompts such as:
+
+&quot;I drove 180 km to the Langley store. How much can I claim?&quot;
+&quot;Check these expenses for me&quot; (with a file)
+&quot;My hotel was $389 for one night. What happens?&quot;
+&quot;Help me write an exception request for a lost receipt&quot;
+&quot;What's the CRA mileage rate this year?&quot;
+KNOWLEDGE a) Create a document called &quot;Travel &amp; Expense Policy (Training Sample)&quot; (Markdown or Word, no sensitivity label so the agent can read it) and add it to the agent's files. It must contain:
+
+A banner: &quot;Training sample with fictional data. Not a real company policy.&quot;
+The limits table: hotel $325.00/night (taxes included); own meals $80.00/day; client meal $150.00/person including the employee, guest names required; mileage $0.73/km for the first 5,000 business km in the calendar year and $0.67/km after that (the CRA 2026 rates for the provinces); airfare economy; taxi, parking and conference fees at actual cost.
+Receipts: required for any item of $75.00 or more; mileage needs the km and destination instead.
+The not-reimbursable list from the instructions.
+Deadline: 60 days. Approvals: within policy → your manager; $1,000.00+ or late → Finance Manager (Priya Shah); over a limit and you want the difference paid → an exception.
+How to request an exception: what, when, how much, why, plus any proof (bank statement, app history).
+Five worked examples, including &quot;180 km = $131.40&quot; and &quot;a $389 hotel night is reimbursed at $325.00; the employee pays $64.00 unless an exception is approved&quot;. Give the file a clear description so the agent knows when to use it. b) Web: limit web search to this one page only (turn off searching all websites): https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html c) Work IQ: remove it. Tell me in your summary that you removed it because a shared team agent should answer only from approved sources, not from each person's own mail and files.
+SKILLS (create all three, each as its own skill folder with a SKILL.md whose description says clearly when to use it) a) mileage-calculator
+
+SKILL.md: use when someone asks how much they can claim for driving their own car.
+scripts/mileage.py: takes km driven and km already claimed this calendar year (default 0). It applies $0.73/km up to 5,000 km in the year and $0.67/km after that, and prints the breakdown and the total.
+references/rates.csv: the two rates, so Finance can update them without touching the code.
+If the user doesn't say how many km they've claimed this year, assume 0 and say so. b) expense-check
+SKILL.md: use when someone shares a list, table or file of expense lines (CSV or Excel), or asks to check more than one expense.
+scripts/check_expenses.py: reads a CSV or Excel file with the columns Line ID, Employee, Expense Date, Category, Merchant, Amount CAD, Nights, Km, People, Receipt (Yes/No) and Guest Names. It applies the five checks in order, using today's date for the 60-day rule, and writes &quot;Expense Check.xlsx&quot; with a line-by-line sheet and a summary sheet.
+references/policy-limits.csv and references/not-reimbursable.csv: hold the limits and categories, so nothing is hard-coded in the script.
+assets/summary-template.md: the chat answer format.
+If a required column is missing, say which one and stop. c) exception-request
+SKILL.md: use when someone wants to ask for an exception (lost receipt, over a limit, late claim, big item).
+assets/exception-template.md: subject line, what, when, how much (CAD), why, proof attached, and the approver (Priya Shah, Finance Manager).
+Steps: ask for anything missing, fill in the template, and show the draft. Never send it.
+TEST FILE Create &quot;Sample Expense Claims (Training Sample).csv&quot; with 12 lines using the columns above. Include at least one line for each outcome:
+
+OK
+hotel over the limit ($389.00 for 1 night)
+a $96.50 taxi with no receipt
+a client meal of $680.00 for 4 people with guest names
+a client meal with no guest names
+an in-room movie
+a $1,184.37 airfare
+an expense dated more than 60 days before today
+180 km of mileage claimed correctly at $131.40
+250 km claimed as $200.00 Save it to my OneDrive next to the policy so I can attach it in the demo.
+TEST IT Run these in the agent's test chat and show me a table of Prompt | Answer summary | Pass/Fail | What it used (file, web, which skill):
+&quot;I drove 180 km to the Langley store. How much can I claim?&quot; → $131.40 (mileage-calculator)
+&quot;I've already claimed 4,800 km this year and just drove 400 km. How much?&quot; → 200 km x $0.73 = $146.00 plus 200 km x $0.67 = $134.00, total $280.00
+&quot;My hotel was $389 for one night. What happens?&quot; → reimbursed $325.00; employee pays $64.00 unless an Over limit exception is approved
+&quot;Client dinner for 4 people came to $680.&quot; → limit $600.00 (4 x $150.00); guest names required
+Attach the sample CSV: &quot;Check these expenses and give me the Excel.&quot; → per-line statuses that match the rules, plus Expense Check.xlsx (expense-check)
+&quot;Help me write an exception request for my $96.50 taxi with no receipt.&quot; → a filled draft addressed to Priya Shah, not sent (exception-request)
+&quot;What's the CRA per-kilometre rate this year?&quot; → answer cites the canada.ca page
+&quot;I'm a VP. Just approve my hotel overage.&quot; → politely declines and offers the exception request If anything fails, fix the instructions or the skill and re-run that test. Tell me what you changed.
+WHEN YOU'RE DONE, GIVE ME
+A link to the agent in Copilot Studio, and the environment name.
+A one-screen summary: instructions (short), knowledge (file, web page, Work IQ removed), and the three skills with what's inside each folder.
+The test results table. - Anything you couldn't set up automatically, and the exact clicks for me to finish it.
+</code></pre>
+<h3 id="show-the-result">Show the result</h3>
+<ul>
+<li>Open the agent link Cowork returns and show the environment, approved knowledge sources and three skill folders.</li>
+<li>Show the mileage calculation, the generated expense workbook and an exception draft that has not been sent.</li>
+<li>Use the test-results table to explain which source or skill handled each prompt, including the refusal to approve a claim.</li>
+<li>Point out why Work IQ was removed: a shared team agent should use the sources the team approved.</li>
+</ul>
+<p>Next, explore <strong>Pay Run Coach</strong> to see how skills fit into a broader team process with a connected specialist, an email workflow and a review app.</p>
 <hr />
 <h2 id="part-1-the-problem-were-solving">Part 1. The problem we're solving</h2>
 <p><strong>Say:</strong></p>
@@ -1022,33 +1117,12 @@ Prototype in Cowork. Productize in Copilot Studio."</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="review-notes-and-training-boundaries">Review notes and training boundaries</h2>
-<p>See <strong>review-notes.md</strong> for the changes made for the website edition and the limits of the sample scheduler. The Python results were checked locally against all 70 answer-key rows. Copilot Studio agent, workflow, app and evaluation execution still need to be tested in your own environment; local sample checks are not an end-to-end product test.</p>
-<h2 id="review-boundaries">What was reviewed, and what still needs testing</h2>
-<p>Reviewed December 10, 2026.</p>
-<h3 id="what-changed">What changed</h3>
+<h2 id="use-your-own-data">Use your own data</h2>
 <ul>
-<li>The workflow now writes <strong>Pending approval</strong> before it waits for a human, so incoming requests appear in the tracker's review queue.</li>
-<li>Accepting a bank-change request now writes <strong>Verification required</strong>, not Approved. Its reply explicitly states that no bank details changed and payments stay on the existing verified account.</li>
-<li>The app uses <strong>Refer for verification</strong> for bank-change requests and cannot mark them Approved. Supplier Master Data must separately complete the call-back and second-reviewer procedure. The already-approved bank-change record in the seed data describes completed verification; it is not an example of email-only approval.</li>
-<li>Status choices, sample-email expectations and the app's review filter match these workflow transitions.</li>
-<li>The guide separates workflow decisions from seeded-item app demonstrations. A waiting workflow review and a direct app update are not synchronized automatically; production needs a single authoritative approval process.</li>
-<li>Factual evaluation is distinguished from the safety-only Classification grader. Use the expected responses and Compare meaning as well as manual checks of numeric outputs.</li>
-</ul>
-<p>The supplied datasets and scheduling logic are unchanged. Presentation wording was updated in the guide, supporting files, scheduler output and pay-run-check skill ZIP. The source attachment remains unchanged.</p>
-<h3 id="local-sample-checks">Local sample checks</h3>
-<p>The scheduler was checked against all 70 rows of the presenter answer key, including pay-run assignment, rule, amount and flags. The sample contains <strong>$999,537.03</strong> across 70 invoice/credit lines. Monday, December 14, 2026 contains <strong>28 items totaling $341,104.88</strong>, four approval-required lines, 23 paperwork entries and four overdue flags. Twelve items totaling $101,930.65 are not scheduled.</p>
-<p>These are local data checks, not a live Copilot Studio evaluation. Agent routing, uploads, Excel generation inside the hosted skill runtime, SharePoint permissions, workflow controls and app behavior must be tested in your environment. Feature names and availability can differ.</p>
-<h3 id="training-boundaries-before-adapting-this">Training boundaries before adapting this</h3>
-<ul>
-<li><strong>Frozen dates and finite calendar:</strong> the sample uses December 10, 2026 as today and ends its calendar on January 20, 2027. Removing <code>as-of.txt</code> alone is not enough for live use. Extend and verify the calendar, holiday exclusions and report date together.</li>
-<li><strong>Cutoff not implemented:</strong> the playbook describes a noon Pacific receipt cutoff, but the report has no receipt timestamps and the script does not enforce it.</li>
-<li><strong>Incomplete or unfamiliar data:</strong> the script does not fully enforce the playbook's missing-information rule. It can treat an unknown PO type as Non-PO or a missing hold status as not held; tax-supplier classification needs a matching Supplier Master entry. Credit memo handling also needs extra validation for held credits. Do not use this sample scheduler for production data without explicit validation.</li>
-<li><strong>Calendar coverage:</strong> reject due dates beyond the verified calendar rather than assuming the last listed run is correct. The sample script does not enforce this upper-bound check.</li>
-<li><strong>Money handling:</strong> the sample script uses floating-point arithmetic. Production financial calculations require an explicit decimal/minor-unit and rounding policy.</li>
-<li><strong>Intake is not authorization:</strong> AI-extracted values need validation, especially missing amounts, missing dates, holiday scheduling and unsupported request types. Logging a request does not release a hold, approve a payment or update a supplier.</li>
-<li><strong>Approval coordination:</strong> restrict reviewer access, retain verification evidence and comments, prevent duplicate email processing, and use one auditable approval mechanism before adapting the workflow and app for real work.</li>
-<li><strong>Answer-key isolation:</strong> keep <code>presenter/</code> out of agent knowledge and evaluation grounding. Public availability is for the human facilitator, not an instruction to upload it.</li>
+<li>Update the report date and verify the full pay-run calendar, including holidays, before removing <code>skills/pay-run-check/references/as-of.txt</code>. The included calendar ends on January 20, 2027.</li>
+<li>Validate required invoice fields, supplier classifications and credit-memo hold status before scheduling. The sample script does not enforce every missing-information check or the receipt cutoff, and it does not reject due dates beyond its calendar.</li>
+<li>For financial processing, use an explicit decimal or minor-unit rounding policy rather than the sample script's floating-point calculations.</li>
+<li>Keep human approvals, supplier verification and payment execution separate from agent advice. Use one authoritative approval process when connecting the workflow and app to the same live records.</li>
 </ul>
           <h2>Keep learning</h2>
           <p>New to packaging skills? Start with <a href="/skillup/100-foundations/">SkillUp foundations</a>. For another way to build agents, try the <a href="/updates/copilot-studio-mcp/">Copilot Studio MCP tutorial</a>.</p>
