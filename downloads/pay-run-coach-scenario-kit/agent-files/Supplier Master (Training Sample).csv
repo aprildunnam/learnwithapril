@@ -1,0 +1,16 @@
+﻿Supplier ID,Supplier Name,What they supply,PO Type,ASAP Tax Supplier,Payment Terms
+S-1001,Northshore Fabric Mills,Fabric supplier,PO,No,Net 30
+S-1002,Bayside Freight Co.,Freight / shipping,PO,No,Net 45
+S-1003,Coastline Packaging Inc.,Packaging supplier,PO,No,Net 30
+S-1004,State Sales Tax Payment (Sample),Government – state sales tax,Non-PO,Yes,Due on receipt
+S-1005,Federal Payroll Tax Deposit (Sample),Government – federal payroll tax,Non-PO,Yes,Due on receipt
+S-1006,Lakeside Studio Rentals,Photo studio rental,Non-PO,No,Net 15
+S-1007,Harborview Event Services,Event services,PO,No,Net 30
+S-1008,Summit Store Fixtures Inc.,Store fixtures,PO,No,Net 60
+S-1009,Pacific Ambassador Travel,Travel agency,Non-PO,No,Net 30
+S-1010,Gateway Legal LLP,Law firm,Non-PO,No,Net 30
+S-1011,Seawall Energy Utilities,Electricity / utilities,Non-PO,No,Net 20
+S-1012,Cedar Thread Trims,Trims and buttons supplier,PO,No,Net 30
+S-1013,City Business License Office (Sample),Government – business licenses,Non-PO,Yes,Due on receipt
+S-1014,Bridgeview Data Services,IT / data services,PO,No,Net 45
+S-1015,Granite Peak Signage,Store signage,PO,No,Net 30

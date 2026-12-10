@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "requestType": { "type": "string", "enum": ["Rush payment", "Release hold", "Supplier bank change", "Other"] },
+    "supplier": { "type": "string" },
+    "invoiceNumber": { "type": "string" },
+    "amountUSD": { "type": "number" },
+    "requestedRun": { "type": "string", "description": "YYYY-MM-DD" },
+    "reason": { "type": "string" },
+    "requester": { "type": "string" },
+    "riskFlag": { "type": "boolean" },
+    "agentSummary": { "type": "string" },
+    "recommendation": { "type": "string" },
+    "missingInformation": { "type": "string" }
+  },
+  "required": ["title","requestType","supplier","invoiceNumber","amountUSD","requestedRun","reason","requester","riskFlag","agentSummary","recommendation","missingInformation"]
+}

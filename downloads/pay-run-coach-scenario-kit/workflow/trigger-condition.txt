@@ -1,0 +1,5 @@
+@and(
+  not(contains(toLower(triggerOutputs()?['body/subject']), 're:')),
+  not(startsWith(toLower(triggerOutputs()?['body/subject']), 'fw:')),
+  contains(toLower(triggerOutputs()?['body/subject']), 'payment exception')
+)
